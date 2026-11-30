@@ -3,7 +3,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <link rel="shortcut icon" href="/favicon.ico" >
-    <title>Prooving All Finite Lattices Are Complete - Piyi's Blog</title>
+    <title>Finite Lattices Are Complete - Piyi's Blog</title>
     <meta charset="utf-8" />
     <!--link href="http://fonts.googleapis.com/css?family=Arimo:400,700|Inika" rel="stylesheet" type="text/css" /-->
     <link rel="stylesheet" type="text/css" href="/theme/bootstrap.css" />
@@ -20,9 +20,9 @@
     <ul class="nav nav-tabs">
         <li  > <a class="brand" href="/">Piyi's Blog</a> </li>
 
-              <li><a href="/pages/About/index.html">About</a></li>
-              <li><a href="/pages/News!/index.html">News!</a></li>
-              <li><a href="/pages/Reading/index.html">Reading</a></li>
+              <li><a href="/pages/about/index.html">About</a></li>
+              <li><a href="/pages/news/index.html">News!</a></li>
+              <li><a href="/pages/reading/index.html">Reading</a></li>
 
         <li class="topmenubar-rightmost" id="li_back_to_top"> <a href="#">Back To Top</a> </li>
 
@@ -43,7 +43,7 @@
 
 
               <li class="nav-header">Social</li>
-              <li class="social"><a href="mailto:piyizu@foxmail.com" target="_blank">Email me</a></li>
+              <li class="social"><a href="mailto:piyizu@nudt.edu.cn" target="_blank">Email me</a></li>
               <li class="social"><a href="https://github.com/piyizu" target="_blank">Fork me</a></li>
 
               <li class="nav-header">Recommendations</li>
@@ -67,7 +67,7 @@
     <script defer type="text/javascript" src="/static_js/katex/katex_config.js"></script>
 
     <div class="header">
-        <h1>Prooving All Finite Lattices Are Complete</h1>
+        <h1>Finite Lattices Are Complete</h1>
     </div>
 
     <p class="meta"><small>
@@ -82,7 +82,7 @@
 <li><a href="#lemma-2-associativity">Lemma 2: Associativity</a></li>
 <li><a href="#lemma-3-finite-completeness">Lemma 3: Finite Completeness</a></li>
 <li><a href="#theorem-completeness-of-finite-lattices">Theorem: Completeness of Finite Lattices</a></li>
-<li><a href="#after-the-proof">After the Proof</a></li>
+<li><a href="#remarks">Remarks</a></li>
 </ul>
 </div>
 		</nav>
@@ -90,25 +90,26 @@
 
         <div class="entry-content article-content">
         
+<p><em>This article was updated on 2026-11-30.</em></p>
 <h2 id="some-backgrounds">Some Backgrounds</h2>
-<p>Lattice is an abstract algebraic structure commonly used in static program analysis to explain the termination of recursions or loops. A lattice is a partial-order set where given two elements in the set, we can always find their greatest lower bound and their least upper bound in the set. A partial-order set is a set with a binary operator $\le$, which has three properties (we use $A$ to refer to the set):</p>
-<p>(1) Self-reflexivity: $\forall a. a\in A\rightarrow a\le a$</p>
-<p>(2) Anti-symmetry: if $a\le b$ and $b\le a$, then $a=b$</p>
-<p>(3) Transitivity: if $a\le b$ and $b \le c$, then $a\le c$</p>
-<p>In the theory of software analysis, we almost always deal with complete lattices, where every finite non-empty set of elements has its least upper bound and its greatest lower bound. However, almost all materials I saw omit the proof of that every finite lattice is a complete lattice. In this article, I'll show you how to prove it by first proving the associativity of two basic operations: to get the least upper bound of two elements and to get the greatest lower bound of two elements.</p>
-<p>In the proof, we use $(L, \le)$ to define a lattice on a partial-order set $L$. We define $a\vee b$ to be the least upper bound of two elements in the lattic: $a$ and $b$. We define $a\wedge b$ to be their greatest lower bound. Note that we don't use '$\vee$' or '$\wedge$' as logical 'or' or 'and' operators.</p>
+<p>Lattice is an algebraic structure commonly used in static program analysis as a way of formalization. A lattice is a partially ordered set with two operators: binary least upper bound and binary greatest lower bound, with which we can always find in the set the greatest lower bound and the least upper bound of any two elements of the set. A partially ordered set $A$ is a set with a binary relation $\le$, which has three properties:</p>
+<ol>
+<li>Self-reflexivity: $\forall a. a\in A\rightarrow a\le a$.</li>
+<li>Anti-symmetry: if $a\le b$ and $b\le a$, then $a=b$.</li>
+<li>Transitivity: if $a\le b$ and $b \le c$, then $a\le c$.</li>
+</ol>
+<p>In program analysis, we almost always expect complete lattices, where every finite non-empty set of elements has its least upper bound and its greatest lower bound. However, most materials fail to prove that every finite lattice is a complete lattice, though they assume that it be true. In this article, we will prove it first by proving the associativity of binary least upper bound and binary greatest lower bound operators.</p>
+<p>In the proof, we use $(L, \le)$ to denote a lattice on a partially ordered set $L$. We define $a\vee b$ to be the least upper bound of $a, b\in L$. We define $a\wedge b$ to be their greatest lower bound. Note that we do not use '$\vee$' or '$\wedge$' as logical 'or' or 'and' operators.</p>
 <h2 id="lemma-1-order-preservation">Lemma 1: Order Preservation</h2>
 <p><strong>If $a,b,c,d\in (L, \le)$, and $a\le c, b\le d$, then we have $a\vee b\le c\vee d$, also $a\wedge b\le c\wedge d$</strong></p>
 <p class="text-indent-zero"> Proof:</p>
-<p>Let's start by proving the conclusion of least upper bound.</p>
 <p>From the definition of least upper bound, we know that $c\le c\vee d$. As $a\le c$, we know that $a\le c\vee d$. In the same way, we can also know that $b\le c\vee d$. Therefore, $c\vee d$ is an upper bound of $a$ and $b$. The least upper bound of $a$ and $b$ must be a lower bound of $c\vee d$, i.e. $$a\vee b\le c\vee d$$</p>
 <p>Similarly, we can prove: $$a\wedge b\le c\wedge d$$</p>
 <p class="text-align-right">$\blacksquare$</p>
 <h2 id="lemma-2-associativity">Lemma 2: Associativity</h2>
 <p><strong>If $\alpha,\beta,\gamma\in(L,\le)$, then $(\alpha\wedge\beta)\wedge\gamma=\alpha\wedge(\beta\wedge\gamma)$, also $(\alpha\vee\beta)\vee\gamma=\alpha\vee(\beta\vee\gamma)$</strong></p>
 <p class="text-indent-zero"> Proof:</p>
-<p>Let's start with the greatest lower bound part.</p>
-<p>According to the definition of greatest lower bound, we can get that $\alpha\wedge\beta\le\beta$. Lattices have the property of self-reflexivity. Thus, we know that $\gamma\le\gamma$. By lemma 1, we know that $$(\alpha\wedge\beta)\wedge\gamma\le\beta\wedge\gamma$$</p>
+<p>According to the definition of greatest lower bound, we can get that $\alpha\wedge\beta\le\beta$. Lattices have the property of self-reflexivity. Thus, we know that $\gamma\le\gamma$. By Lemma 1, we know that $$(\alpha\wedge\beta)\wedge\gamma\le\beta\wedge\gamma$$</p>
 <p>On the other hand, we know that $$(\alpha\wedge\beta)\wedge\gamma\le\alpha\wedge\beta\le\alpha$$</p>
 <p>From the two results above, we can know that $(\alpha\wedge\beta)\wedge\gamma$ is a lower bound of $\alpha$ and $(\beta\wedge\gamma)$ and thus must be a lower bound of the greatest lower bound of both, i.e. $$(\alpha\wedge\beta)\wedge\gamma\le\alpha\wedge(\beta\wedge\gamma)$$</p>
 <p>Similarly, we can prove $$\alpha\wedge(\beta\wedge\gamma)\le(\alpha\wedge\beta)\wedge\gamma$$</p>
@@ -119,9 +120,9 @@
 <p><strong>Every finite non-empty subset of $L$ has its greatest lower bound and its least upper bound in $L$</strong>.</p>
 <p class="text-indent-zero"> Proof:</p>
 <p>We do the least upper bound first.</p>
-<p>Assume that $S=\{a_1, a_2, ..., a_{|s|}\}$, then for any element $a_i$, $a_i\le a_i\vee(\vee_{a\in S-{a_i}}\ a) = (\vee_{a\in S}\ a)$ must hold. It means that $(\vee_{a\in S}\ a)$ is an upper bound of $S$. It's obvious that $(\vee_{a\in S}\ a)$ is an element in $L$. This can be explained by the associativity of the get-least-upper-bound operation and the definition of lattice.</p>
+<p>Assume that $S=\{a_1, a_2, ..., a_{|s|}\}$, then for any element $a_i$, $a_i\le a_i\vee(\vee_{a\in S-{a_i}}\ a) = (\vee_{a\in S}\ a)$ must hold. It means that $(\vee_{a\in S}\ a)$ is an upper bound of $S$. It is obvious that $(\vee_{a\in S}\ a)$ is an element in $L$. This can be explained by the associativity of the least upper bound operator and the definition of lattice.</p>
 <p>Suppose there exists another upper bound of $S$, named $x$, then it holds that $$\forall a. a\in S\rightarrow a\le x$$</p>
-<p>By repeatedly applying lemma 1 and lemma 2 on $S$, we can get:
+<p>By repeatedly applying Lemma 1 and Lemma 2 on $S$, we can get:
 $$ a_1\vee a_2\vee ... \vee a_{|S|} = \vee_{a\in S}\ a \le x\vee x\vee ...\vee x = x$$</p>
 <p>You can see that every upper bound of $S$ other than $(\vee_{a\in S}\ a)$ cann't be lower than $(\vee_{a\in S}\ a)$, i.e. $(\vee_{a\in S}\ a)$ is the least upper bound of $S$.</p>
 <p>Similarly, we can prove that $(\wedge_{a\in S}\ a)$ is the greatest lower bound of $S$.</p>
@@ -129,11 +130,11 @@ $$ a_1\vee a_2\vee ... \vee a_{|S|} = \vee_{a\in S}\ a \le x\vee x\vee ...\vee x
 <h2 id="theorem-completeness-of-finite-lattices">Theorem: Completeness of Finite Lattices</h2>
 <p><strong>Every non-empty finite lattice is a complete lattice</strong></p>
 <p class="text-indent-zero"> Proof:</p>
-<p>In the proof of lemma 3, make $S$ be $L$.</p>
+<p>In the proof of Lemma 3, make $S$ be $L$.</p>
 <p class="text-align-right">$\blacksquare$</p>
-<h2 id="after-the-proof">After the Proof</h2>
+<h2 id="remarks">Remarks</h2>
 <p>In fact, there is an equivalent definition of lattice, where we define '$\vee$' and '$\wedge$' to be commutative, associative, idempotent and absorptive. From that definition, we need to prove that given two elements $a$ and $b$ in a lattice, $a\vee b$ is their least upper bound and $a\wedge b$ is their greatest lower bound.</p>
-<p>You may think the conclusion is obvious and may wonder why we need to use such a long proof. It's obvious because you regard $\vee$ and $\wedge$ as ordinary arithmetic operators like plus and multiplication, which are inherently associative. But the two operations on lattices are abstract and may not be associative. The definitions of the two operations before the proof don't tell us they are associative, so we have to prove that first. The key point of the proof is to show that the associativity law holds on both operations.</p>
+<p>You may think the conclusion is obvious and may wonder why we need such a long proof. It is obvious perhaps because you regard $\vee$ and $\wedge$ as ordinary operators like plus and multiplication, which are inherently associative. But the definitions of the two operators do not explicitly show that they are associative, so we have to prove it.</p>
         </div><!-- /.entry-content -->
 </div>
         </div>
@@ -144,8 +145,8 @@ $$ a_1\vee a_2\vee ... \vee a_{|S|} = \vee_{a\in S}\ a \le x\vee x\vee ...\vee x
       <div class="row">
         <div class="span12">
           <div id="id_footer_pagebottom">
-            <p>&Lt;&nbsp;<a href="/pages/Acknowledgements%20and%20Licences/index.html#acknowledgements">Acknowledgements</a> || <a href="/pages/Acknowledgements%20and%20Licences/index.html#licences">Licences</a>&nbsp;&Gt;</p>
-            <p><strong>&copy;Piyi Zu.&nbsp;&nbsp;&nbsp;</strong><span>Website built at 2025-08-27T14:51:36+0800</span></p>
+            <p>&Lt;&nbsp;<a href="/pages/acknowledgements-and-licences/index.html#acknowledgements">Acknowledgements</a> || <a href="/pages/acknowledgements-and-licences/index.html#licences">Licences</a>&nbsp;&Gt;</p>
+            <p><strong>&copy;Piyi Zu.&nbsp;&nbsp;&nbsp;</strong><span>Website built at 2026-11-30T21:48:54+0800</span></p>
             <p>Content licensed under 
               <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-ND 4.0</a>
               <img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="/static_img/creative_commons/cc.svg">

@@ -20,9 +20,9 @@
     <ul class="nav nav-tabs">
         <li  > <a class="brand" href="/">Piyi's Blog</a> </li>
 
-              <li><a href="/pages/About/index.html">About</a></li>
-              <li><a href="/pages/News!/index.html">News!</a></li>
-              <li class="active"><a href="/pages/Reading/index.html">Reading</a></li>
+              <li><a href="/pages/about/index.html">About</a></li>
+              <li><a href="/pages/news/index.html">News!</a></li>
+              <li class="active"><a href="/pages/reading/index.html">Reading</a></li>
 
         <li class="topmenubar-rightmost" id="li_back_to_top"> <a href="#">Back To Top</a> </li>
 
@@ -43,7 +43,7 @@
 
 
               <li class="nav-header">Social</li>
-              <li class="social"><a href="mailto:piyizu@foxmail.com" target="_blank">Email me</a></li>
+              <li class="social"><a href="mailto:piyizu@nudt.edu.cn" target="_blank">Email me</a></li>
               <li class="social"><a href="https://github.com/piyizu" target="_blank">Fork me</a></li>
 
               <li class="nav-header">Recommendations</li>
@@ -70,6 +70,7 @@
 <li><a href="#what-every-c-programmer-should-know-about-undefined-behavior">What Every C Programmer Should Know About Undefined Behavior</a></li>
 <li><a href="#in-defense-of-soundiness-a-manifesto">In defense of soundiness: a manifesto</a></li>
 <li><a href="#pick-your-contexts-well-understanding-object-sensitivity">Pick your contexts well: understanding object-sensitivity</a></li>
+<li><a href="#the-formal-semantics-of-programming-lauguages-an-introduction">The Formal Semantics of Programming Lauguages: An Introduction</a></li>
 </ul>
 </li>
 </ul>
@@ -79,8 +80,9 @@
 
     <div class="entry-content page-content">
     
+<p><em>Updated on: 2026-11-30</em></p>
 <h2 id="introduction-to-reading">Introduction to <em>Reading</em></h2>
-<p>This <em>Reading</em> page lists the classic, inspiring and thoughtful articles I've read. We can learn from them about the technological frontiers, the industrial trends or even some philosophical ideas. You may have read some of them, but I don't think there's no more need to read them again no matter for how many times you've read them. Let's start reading!</p>
+<p>This <em>Reading</em> page lists the classic, inspiring and thoughtful books and articles that I have read. They introduce technological frontiers, reveal the industrial trends, or convey some philosophical ideas. You may have read some of them, but they are worthy of your reread.</p>
 <hr/>
 <h3 id="what-every-c-programmer-should-know-about-undefined-behavior">What Every C Programmer Should Know About Undefined Behavior</h3>
 <ul>
@@ -89,7 +91,7 @@
 <li>Reading Date: 2024-03-27</li>
 <li>Link: <a href="https://blog.llvm.org/2011/05/what-every-c-programmer-should-know.html" target="_blank">Click here to read the article</a></li>
 </ul>
-<p>This article unveils the dark side of the C programming language. C is popular for its portability and flexibility. It's nonetheless unsafe and vulnerable as most C programmers care little about its undefined behaviours. You will see how potentially buggy programs are made exploiting undefined behaviours and get advice on how to write a robust and safe C program with and without the help from modern compilers.</p>
+<p>This article unveils the dark side of the C programming language. C is popular for its portability and flexibility. It is nonetheless unsafe and vulnerable as most C programmers care little about its undefined behaviours. You will see how potentially buggy programs are made exploiting undefined behaviours and get advice on how to write a robust and safe C program with and without the help from modern compilers.</p>
 <h3 id="in-defense-of-soundiness-a-manifesto">In defense of soundiness: a manifesto</h3>
 <ul>
 <li>Authors: Benjamin Livshits, Manu Sridharan, Yannis Smaragdakis, et al.</li>
@@ -97,7 +99,7 @@
 <li>Reading Date: 2024-10-07</li>
 <li>Link: <a href="https://dl.acm.org/doi/10.1145/2644805" target="_blank">Click here to access the article</a></li>
 </ul>
-<p>This article shows the ubiquity of unsoundness in practical program analysis tools and suggests that we should be objective and honest when introducing our new approaches or tools. The cause of unsoundness of static analysis can be found in the compromise between soundness and practicality, in the usually-ignored language features that are currently hard to analyse and in the uncertainty of program runtime behaviours. Pretending that a tool is sound in fact makes its true ability opaque and is indeed a cheat.</p>
+<p>This article shows the ubiquity of unsoundness in practical program analysis tools and suggests that we should be objective and honest when introducing our new approaches or tools. The cause of unsoundness of static analysis can be found in the compromise between soundness and practicality, in the commonly ignored language features that are currently hard to analyse and in the uncertainty of program runtime behaviours. Pretending that a tool is sound in fact makes its true ability opaque and is indeed a cheat.</p>
 <h3 id="pick-your-contexts-well-understanding-object-sensitivity">Pick your contexts well: understanding object-sensitivity</h3>
 <ul>
 <li>Author: Yannis Smaragdakis, Martin Bravenboer et Ondřej Lhoták</li>
@@ -105,7 +107,15 @@
 <li>Reading Date: 2025-06</li>
 <li>Link: <a href="https://doi.org/10.1145/1925844.1926390" target="_blank">Click here to access the article</a></li>
 </ul>
-<p>This article gracefully describes object-sensitivity, a variant of context-sensitivity in pointer analysis. It proposes type-sensitivity, a kind of object-sensitivity with an excellent balance between efficiency and precision. This article also gives suggestions and criteria on the selection of different object-sensitive elements. It corrects some opinions most people had on which flavour of object-sensitivity is better. You should read this article if you'd like to get deeper understandings on context-sensitivity.</p>
+<p>This article gracefully describes object-sensitivity, a variant of context-sensitivity in pointer analysis. It proposes type-sensitivity, a kind of object-sensitivity with an excellent balance between efficiency and precision. This article also gives suggestions and criteria on the selection of different object-sensitive elements. It corrects some opinions most people had on which flavour of object-sensitivity is better. You should read this article if you would like to get deeper understandings on context-sensitivity.</p>
+<h3 id="the-formal-semantics-of-programming-lauguages-an-introduction">The Formal Semantics of Programming Lauguages: An Introduction</h3>
+<ul>
+<li>Author: Glynn Winskel</li>
+<li>Publishing Date: 1993-02-15 by MIT Press, 55 Hayward St., Cambridge, MA, United States</li>
+<li>Reading Date: 2025-10 ~ 2026-03</li>
+<li>Link: <a href="https://www.cin.ufpe.br/~if721/intranet/TheFormalSemanticsofProgrammingLanguages.pdf" target="_blank">Click here to access the book</a></li>
+</ul>
+<p>This book is a friendly introduction to program semantics, including operational, denotational, and axiomatic semantics. It presents in detail the mathematical backgrounds needed to formalize program behaviours. The maths topics range from basic set theory and induction to domain theory and recursion. This book covers both imperative and functional languages, giving you a full view of different programming paradigms. The book also briefly introduces parallelism, which is applied in nearly every modern computer system.</p>
     </div>
         </div>
       </div>
@@ -115,8 +125,8 @@
       <div class="row">
         <div class="span12">
           <div id="id_footer_pagebottom">
-            <p>&Lt;&nbsp;<a href="/pages/Acknowledgements%20and%20Licences/index.html#acknowledgements">Acknowledgements</a> || <a href="/pages/Acknowledgements%20and%20Licences/index.html#licences">Licences</a>&nbsp;&Gt;</p>
-            <p><strong>&copy;Piyi Zu.&nbsp;&nbsp;&nbsp;</strong><span>Website built at 2025-08-27T14:51:36+0800</span></p>
+            <p>&Lt;&nbsp;<a href="/pages/acknowledgements-and-licences/index.html#acknowledgements">Acknowledgements</a> || <a href="/pages/acknowledgements-and-licences/index.html#licences">Licences</a>&nbsp;&Gt;</p>
+            <p><strong>&copy;Piyi Zu.&nbsp;&nbsp;&nbsp;</strong><span>Website built at 2026-11-30T21:48:54+0800</span></p>
             <p>Content licensed under 
               <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-ND 4.0</a>
               <img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="/static_img/creative_commons/cc.svg">
